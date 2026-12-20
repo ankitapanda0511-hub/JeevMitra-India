@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JeevMitra: Stray Animal SOS & Welfare Hub</title>
+  <meta name="description" content="1-Tap GPS Stray Animal Emergency SOS, Verified Vet & NGO Helplines, Sterilization Tracking, and Pet Blood Donor Network.">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fffbeb; color: #1e293b; margin: 0; line-height: 1.6; }
+    header { background: #b45309; color: white; padding: 35px 20px; text-align: center; }
+    main { max-width: 720px; margin: 25px auto; padding: 0 16px; }
+    .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.06); }
+    button { background: #d97706; color: white; border: none; padding: 12px 18px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #92400e; }
+    .sos-btn { background: #dc2626; width: 100%; font-size: 17px; }
+    .sos-btn:hover { background: #991b1b; }
+    select, input { width: 100%; padding: 10px; margin: 8px 0 14px 0; border-radius: 6px; border: 1px solid #cbd5e1; box-sizing: border-box; font-size: 15px; }
+    footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JeevMitra: Stray Animal SOS & Welfare Hub</h1>
+    <p>1-Tap GPS Rescue Dispatch, Sterilization (ABC) Tracking & Blood Donor Network</p>
+  </header>
+
+  <main>
+    <!-- PILLAR 1: 1-TAP GPS EMERGENCY SOS -->
+    <section class="card" style="border-top: 5px solid #dc2626;">
+      <h2>🚨 1. Injured Stray SOS (Instant GPS Dispatch)</h2>
+      <p>Found an injured dog, cow, or bird? Generate a ready-to-send emergency message with your exact Google Maps pin:</p>
+
+      <label><strong>Animal & Condition:</strong></label>
+      <select id="animal-type">
+        <option value="Injured Stray Dog (Road Accident / Bleeding)">Injured Stray Dog (Road Accident / Bleeding)</option>
+        <option value="Injured Cow / Bull / Large Animal">Injured Cow / Bull / Large Animal</option>
+        <option value="Sick Puppy / Kitten (Critical)">Sick Puppy / Kitten (Critical)</option>
+        <option value="Injured Bird / Wildlife">Injured Bird / Wildlife</option>
+      </select>
+
+      <label><strong>Landmark / City:</strong></label>
+      <input type="text" id="landmark" placeholder="e.g., Near Model Town Market, Ludhiana">
+
+      <button class="sos-btn" onclick="generateSOS()">📍 Grab My GPS & Create SOS Alert</button>
+
+      <div id="sos-output" style="display:none; background:#fef2f2; border:1px solid #fecaca; padding:15px; margin-top:15px; border-radius:8px;">
+        <p id="sos-text" style="white-space: pre-line; font-size:14px; margin-top:0;"></p>
+        <button onclick="copySOS()" style="background:#1e293b;">Copy SOS Alert for WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- PILLAR 2: VERIFIED RESCUE DIRECTORY -->
+    <section class="card">
+      <h2>🏥 2. Verified Rescue Teams & 24/7 Vet Hospitals</h2>
+      <input type="text" id="ngo-search" onkeyup="filterNGOs()" placeholder="Search city (Ludhiana, Chandigarh, Amritsar, Delhi, Mumbai)...">
+
+      <div class="ngo-item" style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:12px;">
+        <h3 style="margin-bottom:4px;">People For Animals (PFA) — Chandigarh / Tricity</h3>
+        <p style="margin:4px 0;"><strong>Coverage:</strong> Chandigarh, Mohali, Panchkula (Shelter & Ambulance)</p>
+        <a href="tel:+911722749080"><button>Call +91 172 274 9080</button></a>
+      </div>
+
+      <div class="ngo-item" style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:12px;">
+        <h3 style="margin-bottom:4px;">Guru Angad Dev Veterinary University (GADVASU) — Ludhiana</h3>
+        <p style="margin:4px 0;"><strong>Coverage:</strong> Ludhiana & Punjab (24/7 Teaching Veterinary Clinical Complex)</p>
+        <a href="tel:+911612414026"><button>Call +91 161 241 4026</button></a>
+      </div>
+
+      <div class="ngo-item">
+        <h3 style="margin-bottom:4px;">Friendicoes SECA — Delhi NCR</h3>
+        <p style="margin:4px 0;"><strong>Coverage:</strong> Delhi, Gurugram, Noida (24/7 Ambulance & Emergency Trauma)</p>
+        <a href="tel:+911124320707"><button>Call +91 11 2432 0707</button></a>
+      </div>
+    </section>
+
+    <!-- PILLAR 3 & 4: STERILIZATION, BLOOD DONOR & COLLAR HUB -->
+    <section class="card" style="border-left: 5px solid #d97706;">
+      <h2>🐾 3. Multiply Impact: ABC Sterilization, Blood Donors & Winter Collars</h2>
+      <p>Report unsterilized street packs for municipal ABC drives, register a pet blood donor, or request winter reflective collars:</p>
+      PASTE_GOOGLE_FORM_IFRAME_HERE
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>JeevMitra Initiative:</strong> Built by a student to connect communities with verified animal rescue infrastructure.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
