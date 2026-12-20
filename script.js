@@ -12,7 +12,7 @@ function generateSOS() {
       (pos) => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
-        const mapsLink = "https://google.com" + "/maps?q=" + lat + "," + lng;
+        const mapsLink = "https://openstreetmap.org" + lat + "&mlon=" + lng + "#map=17/" + lat + "/" + lng;
         sosText.innerText = `🚨 EMERGENCY ANIMAL SOS 🚨\nCondition: ${animal}\nLandmark: ${landmark}\nLive GPS Pin: ${mapsLink}\n\nPlease help or forward to nearest active rescuer/vet!`;
       },
       () => {
